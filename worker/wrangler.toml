@@ -1,0 +1,32 @@
+name = "cf-ai-tech-interviewer-worker"
+main = "src/index.ts"
+compatibility_date = "2025-06-01"
+compatibility_flags = ["nodejs_compat"]
+
+# ---------------------------------------------------------------------------
+# Workers AI binding
+# ---------------------------------------------------------------------------
+[ai]
+binding = "AI"
+
+# ---------------------------------------------------------------------------
+# Durable Object bindings
+# ---------------------------------------------------------------------------
+[[durable_objects.bindings]]
+name = "INTERVIEW_SESSION"
+class_name = "SessionDurableObject"
+
+# ---------------------------------------------------------------------------
+# Durable Object migrations — SQLite-backed class (new_sqlite_classes)
+# ---------------------------------------------------------------------------
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SessionDurableObject"]
+
+# ---------------------------------------------------------------------------
+# Environment variables (non-secret)
+# Secrets (INTERVIEW_API_TOKEN) must be set via:
+#   wrangler secret put INTERVIEW_API_TOKEN
+# ---------------------------------------------------------------------------
+[vars]
+ALLOWED_ORIGINS = "http://localhost:5173,http://localhost:4173"

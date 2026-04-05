@@ -1,0 +1,24 @@
+# Gitignore for cf_ai_tech_interviewer
+
+# Node modules
+node_modules/
+**/node_modules/
+
+# Build output
+dist/
+.wrangler/
+
+# Environment secrets — never commit these
+.env.local
+.env.*.local
+.dev.vars
+
+# Wrangler state
+.wrangler
+
+# Editor
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/settings.json
