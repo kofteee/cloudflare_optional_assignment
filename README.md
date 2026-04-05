@@ -117,9 +117,17 @@ wrangler login
 
 ### 3. Set the shared secret (local dev)
 
+For local development, create a `.dev.vars` file in the `worker/` directory to store your secrets. This file is gitignored and will not be committed to source control.
+
 ```bash
 cd worker
-# This sets a local secret in .wrangler/ — not committed to source control
+# Create the .dev.vars file
+echo "INTERVIEW_API_TOKEN=dev-secret-change-me" > .dev.vars
+```
+
+Alternatively, you can use the Wrangler CLI to set a local secret (stored in `.wrangler/`):
+
+```bash
 echo "dev-secret-change-me" | wrangler secret put INTERVIEW_API_TOKEN
 ```
 
